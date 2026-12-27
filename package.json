@@ -6,11 +6,15 @@
         "build": "vite build",
         "test": "npm run test:js",
         "test:js": "jest",
-        "test:js:watch": "jest --watch"
+        "test:js:watch": "jest --watch",
+        "test:e2e": "playwright test",
+        "test:e2e:ui": "playwright test --ui",
+        "test:all": "npm run test:js && npm run test:e2e"
     },
     "devDependencies": {
         "@babel/core": "^7.29.21",
         "@babel/preset-env": "^7.29.20",
+        "@playwright/test": "^1.66.1",
         "axios": "^1.6.4",
         "babel-jest": "^29.7.0",
         "jest": "^29.7.0",

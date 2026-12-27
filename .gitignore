@@ -28,3 +28,8 @@ Thumbs.db
 # Testler
 
 /coverage
+
+# E2E
+/database/e2e.sqlite
+/playwright-report
+/test-results
