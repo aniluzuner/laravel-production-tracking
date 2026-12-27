@@ -24,3 +24,7 @@ Thumbs.db
 /.nova
 /.zed
 /storage/pail
+
+# Testler
+
+/coverage
