@@ -38,6 +38,56 @@ jobs:
           path: coverage/js
           if-no-files-found: ignore
 
+  phpunit:
+    name: PHPUnit (backend testleri)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: production_tracking_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: production_tracking_test
+      DB_USERNAME: root
+      DB_PASSWORD: root
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP 8.2 kur
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, xml, curl, zip, pdo_mysql, dom, fileinfo, gd
+          coverage: none
+
+      - name: Composer bağımlılıklarını kur
+        uses: ramsey/composer-install@v3
+        with:
+          composer-options: '--prefer-dist --no-progress'
+
+      - name: Ortam dosyasını hazırla
+        run: |
+          cp -n .env.example .env
+          php artisan key:generate --force
+
+      - name: PHPUnit çalıştır
+        run: php artisan test
+
   playwright:
     name: Playwright (E2E)
     runs-on: ubuntu-latest
