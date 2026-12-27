@@ -9,9 +9,8 @@ use RuntimeException;
 /**
  * Playwright E2E testleri için sabit kullanıcılar oluşturur.
  *
- * Uygulama şifreleri düz metin olarak karşılaştırdığı için (bkz. LoginController)
- * burada da şifreler hashlenmeden kaydedilir. Bu kullanıcılar yalnızca test
- * veritabanında (database/e2e.sqlite) oluşturulur ve production'da çalışmaz.
+ * Şifreler User modelindeki 'hashed' cast sayesinde otomatik hashlenir. Bu
+ * kullanıcılar yalnızca test veritabanında oluşturulur ve production'da çalışmaz.
  */
 class E2ETestUsersSeeder extends Seeder
 {
