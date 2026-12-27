@@ -8,7 +8,7 @@ use App\Models\User;
 class AdminController extends Controller{
   public function Users(){
     $users = User::where('role','!=','Silindi')->get();
-    return view('Admin/users', compact('users'));
+    return view('admin/users', compact('users'));
   }
 
   public function GetUser($id){

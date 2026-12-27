@@ -15,7 +15,7 @@ use App\Notifications\RecordsNotification;
 
 class ProductionController extends Controller{
   public function Productions(){
-    return view('Production/productions');
+    return view('production/productions');
   }
 
   public function GetProductions(){
