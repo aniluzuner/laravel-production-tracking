@@ -154,29 +154,18 @@ class ProductionController extends Controller{
     $mps = $request->input('mps');
     $quantity = $request->input('quantity');
     $controller_id = $request->input('controller_id');
-    $taskSteps = $request->input('taskStep');
+    $taskSteps = $request->input('taskStep') ?? [];
+
+    $allNames = [];
+    foreach ($taskSteps as $taskStep) {
+      $allNames = array_merge($allNames, $taskStep['employees'] ?? []);
+    }
+    $this->createMissingEmployees($allNames);
     
     foreach ($taskSteps as $taskStep) {
       $step_id = $taskStep['step_id'];
       $employees = $taskStep['employees'];
       $description = $taskStep['description'];
-
-      foreach ($employees as $employeeFullName) {
-        $user = User::where(DB::raw('LOWER(fullname)'), strtolower($employeeFullName))->first();
-  
-        if (!$user) {
-          $username = str_replace(' ', '', strtolower($employeeFullName));
-  
-          $user = new User();
-          $user->fullname = $employeeFullName;
-          $user->username = $username;
-          // Tahmin edilebilir bir şifre (kullanıcı adı) yerine rastgele şifre.
-          // Çalışanın giriş yapabilmesi için yönetici tarafından sıfırlanmalıdır.
-          $user->password = Str::random(40);
-          $user->role = "Çalışan";
-          $user->save();
-        }
-      }
 
       $productionRecord = new ProductionRecord();
       $productionRecord->mps = $mps;
@@ -378,25 +367,34 @@ class ProductionController extends Controller{
     return response()->json(['message' => 'Adım başarıyla silindi.'], 200);
   }
 
+  /**
+   * Atamada geçen kayıtlı olmayan isimler için çalışan hesabı açar.
+   * Hesaba şifre atanmaz: must_set_password bayrağı açık kalır ve hesap, ilk
+   * girişte girilen şifreyle tamamlanır (bkz. LoginController).
+   */
+  private function createMissingEmployees(array $names): void
+  {
+    foreach (array_unique($names) as $employeeFullName) {
+      if (User::where(DB::raw('LOWER(fullname)'), strtolower($employeeFullName))->exists()) {
+        continue;
+      }
+
+      $user = new User();
+      $user->fullname = $employeeFullName;
+      $user->username = str_replace(' ', '', strtolower($employeeFullName));
+      // Tahmin edilemeyen geçici değer; ilk girişte gerçek şifreyle değiştirilir.
+      $user->password = Str::random(64);
+      $user->must_set_password = true;
+      $user->role = "Çalışan";
+      $user->save();
+    }
+  }
+
   public function AddEmployees(Request $request){
     $id = $request->input('id');
-    $newEmployees = $request->input('employees');
+    $newEmployees = $request->input('employees') ?? [];
 
-    foreach ($newEmployees as $employeeFullName) {
-      $user = User::where(DB::raw('LOWER(fullname)'), strtolower($employeeFullName))->first();
-
-      if (!$user) {
-        $username = str_replace(' ', '', strtolower($employeeFullName));
-
-        $user = new User();
-        $user->fullname = $employeeFullName;
-        $user->username = $username;
-        // Tahmin edilebilir bir şifre (kullanıcı adı) yerine rastgele şifre.
-        $user->password = Str::random(40);
-        $user->role = "Çalışan";
-        $user->save();
-      }
-    }
+    $this->createMissingEmployees($newEmployees);
 
     $record = ProductionRecord::find($id);
 

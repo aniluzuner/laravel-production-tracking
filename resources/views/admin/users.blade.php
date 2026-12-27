@@ -31,7 +31,6 @@
                   <tr>
                     <th>Adı Soyadı</th>
                     <th>Kullanıcı Adı</th>
-                    <th>Şifre</th>
                     <th>E-posta</th>
                     <th>Telefon</th>
                     <th>Rol</th>
@@ -41,9 +40,8 @@
                 <tbody>
                   @foreach ($users as $user)
                     <tr>
-                        <td>{{ $user->fullname }}</td>
+                        <td>{{ $user->fullname }} @if ($user->must_set_password)<span class="badge badge-warning">Şifre belirlenmedi</span>@endif</td>
                         <td>{{ $user->username }}</td>
-                        <td>{{ $user->password }}</td>
                         <td>{{ $user->email }}</td>
                         <td>{{ $user->phone }}</td>
                         <td>{{ $user->role }}</td>
@@ -90,7 +88,7 @@
                         <label style="margin-top: 10px;">Kullanıcı Adı</label>
                         <input type="text" class="form-control" name="username"required>
                         <label style="margin-top: 10px;">Şifre</label>
-                        <input type="text" class="form-control" name="password" minlength="8" required>
+                        <input type="password" class="form-control" name="password" minlength="8" autocomplete="new-password" placeholder="Boş bırakılırsa giriş yapılamaz, sonra belirlenir">
                         <label style="margin-top: 10px;">Telefon No</label>
                         <input type="text" class="form-control" name="phone">
                         <label style="margin-top: 10px;">Email</label>
@@ -142,7 +140,7 @@
                         <label style="margin-top: 10px;">Kullanıcı Adı</label>
                         <input type="text" class="form-control" id="edit-username" name="username" required>
                         <label style="margin-top: 10px;">Şifre</label>
-                        <input type="text" class="form-control" id="edit-password" name="password" minlength="8" required>
+                        <input type="password" class="form-control" id="edit-password" name="password" minlength="8" autocomplete="new-password" placeholder="Değiştirmek için yeni şifre girin, boş bırakırsanız değişmez">
                         <label style="margin-top: 10px;">Telefon No</label>
                         <input type="text" class="form-control" id="edit-phone" name="phone">
                         <label style="margin-top: 10px;">Email</label>
@@ -209,7 +207,6 @@
         $('#edit-id').val(id);
         $('#edit-fullname').val(response.fullname);
         $('#edit-username').val(response.username);
-        $('#edit-password').val(response.password);
         $('#edit-phone').val(response.phone);
         $('#edit-email').val(response.email);
       },

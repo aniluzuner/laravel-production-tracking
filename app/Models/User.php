@@ -19,7 +19,8 @@ class User extends Authenticatable{
     'email',
     'phone',
     'role',
-    'password'
+    'password',
+    'must_set_password',
   ];
 
   protected $hidden = [
@@ -35,6 +36,7 @@ class User extends Authenticatable{
   {
     return [
       'password' => 'hashed',
+      'must_set_password' => 'boolean',
     ];
   }
 

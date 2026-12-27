@@ -145,6 +145,9 @@
 
     <script src="{{ asset('adminlte/plugins/jquery/jquery.min.js') }}"></script>
     <main>
+      @if (session('error'))
+        <div class="alert alert-danger m-3">{{ session('error') }}</div>
+      @endif
       @yield('content')
     </main>
 
