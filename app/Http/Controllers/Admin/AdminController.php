@@ -36,8 +36,8 @@ class AdminController extends Controller{
     $user = User::create([
       'username' => $validatedData['username'],
       'fullname' => $validatedData['fullname'],
-      'email' => $validatedData['email'],
-      'phone' => $validatedData['phone'],
+      'email' => $validatedData['email'] ?? null,
+      'phone' => $validatedData['phone'] ?? null,
       'role' => $validatedData['role'],
       'password' => $validatedData['password'] ?? Str::random(64),
       'must_set_password' => empty($validatedData['password']),
@@ -64,8 +64,8 @@ class AdminController extends Controller{
     $data = [
       'username' => $validatedData['username'],
       'fullname' => $validatedData['fullname'],
-      'email' => $validatedData['email'],
-      'phone' => $validatedData['phone'],
+      'email' => $validatedData['email'] ?? null,
+      'phone' => $validatedData['phone'] ?? null,
       'role' => $validatedData['role'],
     ];
 

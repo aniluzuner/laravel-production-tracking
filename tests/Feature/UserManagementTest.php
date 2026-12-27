@@ -40,7 +40,7 @@ class UserManagementTest extends TestCase
             'fullname' => 'Yeni Calisan',
             'role' => 'Çalışan',
             'password' => '',
-        ])->assertSessionHasNoErrors();
+        ])->assertRedirect(route('calisanlar'));
 
         $user = User::where('username', 'yeni')->firstOrFail();
         $this->assertTrue($user->must_set_password);
@@ -60,7 +60,7 @@ class UserManagementTest extends TestCase
             'fullname' => 'Dolu Calisan',
             'role' => 'Çalışan',
             'password' => 'Calisan123',
-        ])->assertSessionHasNoErrors();
+        ])->assertRedirect(route('calisanlar'));
 
         $user = User::where('username', 'dolu')->firstOrFail();
         $this->assertFalse($user->must_set_password);
@@ -96,7 +96,7 @@ class UserManagementTest extends TestCase
             'fullname' => 'Calisan Degisti',
             'role' => 'Çalışan',
             'password' => '',
-        ])->assertSessionHasNoErrors();
+        ])->assertRedirect(route('calisanlar'));
 
         $employee->refresh();
         $this->assertSame('Calisan Degisti', $employee->fullname);
@@ -114,7 +114,7 @@ class UserManagementTest extends TestCase
             'fullname' => 'Calisan Test',
             'role' => 'Çalışan',
             'password' => 'YeniSifre12',
-        ])->assertSessionHasNoErrors();
+        ])->assertRedirect(route('calisanlar'));
 
         $employee->refresh();
         $this->assertFalse($employee->must_set_password);
