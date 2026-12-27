@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 
 class LoginController extends Controller{
   public function Login(Request $request){
@@ -13,10 +12,8 @@ class LoginController extends Controller{
       'password' => 'required|string',
     ]);
 
-    $user = User::where('username', $request->username)->first();
-
-    if ($user && $request->password === $user->password) {
-      Auth::login($user);
+    if (Auth::attempt(['username' => $request->username, 'password' => $request->password])) {
+      $request->session()->regenerate();
       return redirect()->route('uretim');
     }
 
@@ -25,8 +22,10 @@ class LoginController extends Controller{
                      ->withInput();
   }
 
-  public function Logout(){
+  public function Logout(Request $request){
     Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
     return redirect()->route('/');
   }
 }

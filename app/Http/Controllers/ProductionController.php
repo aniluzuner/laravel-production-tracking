@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use App\Models\Production;
 use App\Models\User;
 use App\Models\ProductionStep;
@@ -165,12 +166,13 @@ class ProductionController extends Controller{
   
         if (!$user) {
           $username = str_replace(' ', '', strtolower($employeeFullName));
-          $password = $username;
   
           $user = new User();
           $user->fullname = $employeeFullName;
           $user->username = $username;
-          $user->password = $password;
+          // Tahmin edilebilir bir şifre (kullanıcı adı) yerine rastgele şifre.
+          // Çalışanın giriş yapabilmesi için yönetici tarafından sıfırlanmalıdır.
+          $user->password = Str::random(40);
           $user->role = "Çalışan";
           $user->save();
         }
@@ -385,12 +387,12 @@ class ProductionController extends Controller{
 
       if (!$user) {
         $username = str_replace(' ', '', strtolower($employeeFullName));
-        $password = $username;
 
         $user = new User();
         $user->fullname = $employeeFullName;
         $user->username = $username;
-        $user->password = $password;
+        // Tahmin edilebilir bir şifre (kullanıcı adı) yerine rastgele şifre.
+        $user->password = Str::random(40);
         $user->role = "Çalışan";
         $user->save();
       }

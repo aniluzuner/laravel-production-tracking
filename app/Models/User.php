@@ -22,6 +22,22 @@ class User extends Authenticatable{
     'password'
   ];
 
+  protected $hidden = [
+    'password',
+    'remember_token',
+  ];
+
+  /**
+   * password alanına atanan değer otomatik olarak hashlenir. Zaten hashlenmiş
+   * bir değer gelirse (ör. migrate sonrası) tekrar hashlenmez.
+   */
+  protected function casts(): array
+  {
+    return [
+      'password' => 'hashed',
+    ];
+  }
+
   public function controlledRecords(){
     return $this->hasMany(ProductionRecord::class, 'controller_id');
   }
