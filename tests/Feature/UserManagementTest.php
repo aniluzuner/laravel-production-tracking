@@ -31,7 +31,7 @@ class UserManagementTest extends TestCase
         ], $attributes));
     }
 
-    public function test_user_created_without_password_cannot_log_in(): void
+    public function test_user_created_without_password_sets_password_on_first_login(): void
     {
         $this->actingAs($this->admin());
 
@@ -47,8 +47,13 @@ class UserManagementTest extends TestCase
 
         auth()->logout();
 
-        $this->post('/login', ['username' => 'yeni', 'password' => 'deneme1234']);
-        $this->assertGuest();
+        $this->post('/login', ['username' => 'yeni', 'password' => 'deneme1234'])
+            ->assertRedirect(route('uretim'));
+        $this->assertAuthenticated();
+
+        $user->refresh();
+        $this->assertFalse($user->must_set_password);
+        $this->assertTrue(Hash::check('deneme1234', $user->password));
     }
 
     public function test_user_created_with_password_is_not_flagged_and_can_log_in(): void

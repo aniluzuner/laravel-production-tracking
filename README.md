@@ -92,7 +92,7 @@ Passwords are hashed automatically by the `User` model.
 - When a task is assigned to a name that does not exist yet, an employee account is created automatically with the role **Çalışan**. The account has no password yet.
 - The employee (or an administrator at the employee's workstation) signs in with the username and chooses a password of at least 8 characters on first login. The password is hashed and saved, and the account is then used normally.
 - Administrators can also set or change a password from **Kullanıcılar** (Users). Leaving the password blank when editing keeps the current password.
-- Accounts whose password has not been set are marked "Şifre belirlenmedi" in the user list. Until a password is set, nobody can sign in to these accounts with a guessed value.
+- Accounts whose password has not been set are marked "Şifre belirlenmedi" in the user list. Until a password is set, the first person to sign in with that username sets the password. Administrators should check this list and set passwords right after creating accounts.
 
 ## Testing
 
